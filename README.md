@@ -17,6 +17,21 @@ A simple project tracker for digital agencies. Project managers can create, upda
 - Search, status/priority filters, and sorting
 - Dockerized frontend, backend, MySQL, and Nginx
 
+## Assumptions
+
+These decisions were made where the requirements left room for interpretation:
+
+- **Single-user / no auth by default.** Authentication was listed as optional, so the API and UI are open. Suitable for a local demo or trusted internal network.
+- **Description and dates are optional.** Only Client Name, Project Name, Status, and Priority are required. Start Date and Due Date may be empty; when both are present, Due Date cannot be earlier than Start Date.
+- **Status and Priority are fixed enums.** Values match the brief exactly (`Planning`, `In Progress`, `On Hold`, `Completed` and `Low`, `Medium`, `High`) and are enforced on both API and UI.
+- **API is served without an `/api` prefix.** Routes are exposed as `/projects` as specified, behind the same Nginx origin as the Vue app.
+- **JSON field names use snake_case.** Matches Laravel conventions (`client_name`, `project_name`, `start_date`, `due_date`).
+- **Update uses full PUT payloads.** The edit form always sends the complete project resource rather than a partial PATCH.
+- **Bonus filters are included.** Search, status/priority filtering, and sorting are implemented on the list endpoint and UI even though they were optional.
+- **Demo data is seeded once.** Sample projects load on first boot when the `projects` table is empty; reseeding is skipped if data already exists.
+- **Docker is the primary run path.** The stack is intended to be started with Compose; local PHP/Node instructions are secondary for development.
+- **Stable, pinned images.** Service images are pinned to known stable tags (MySQL 8.4, Nginx 1.27, PHP 8.3, Node 22) rather than `latest`.
+
 ## Project fields
 
 | Field | Notes |
